@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import brandLogoImg from '../../assets/images/brand-logo.png'
 
 export const BOTTLE_CONSTANTS = {
   baseY: -1.6,
@@ -360,133 +361,190 @@ export function createDropletMatrices(count = 160) {
   return matrices
 }
 
-/**
- * Generates an offscreen high-DPI transparent/frosted wraparound bottle label texture.
- * Returns null safely in non-DOM SSR environments.
- * @param {string} brandName
- * @returns {THREE.CanvasTexture | null}
- */
-export function createBottleLabelTexture(brandName = 'AquaFlow') {
-  if (typeof document === 'undefined') return null
+  function drawLabelBackdrop(ctx, width, height, brandName, logoImage = null) {
+    ctx.clearRect(0, 0, width, height)
 
-  const width = 1024
-  const height = 384
-  const canvas = document.createElement('canvas')
-  canvas.width = width
-  canvas.height = height
+    // Translucent icy band base with deep ocean central label panel
+    ctx.fillStyle = 'rgba(233, 250, 247, 0.24)'
+    ctx.fillRect(0, 0, width, height)
 
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return null
+    const panelGrad = ctx.createLinearGradient(0, 0, width, height)
+    panelGrad.addColorStop(0, 'rgba(6, 59, 70, 0.90)')
+    panelGrad.addColorStop(0.5, 'rgba(6, 59, 70, 0.96)')
+    panelGrad.addColorStop(1, 'rgba(8, 77, 91, 0.90)')
+    ctx.fillStyle = panelGrad
+    ctx.fillRect(0, 28, width, height - 56)
 
-  ctx.clearRect(0, 0, width, height)
+    // Top & bottom Aqua Teal hairline trim
+    ctx.fillStyle = '#00AFA5'
+    ctx.fillRect(0, 28, width, 8)
+    ctx.fillStyle = '#80E5D6'
+    ctx.fillRect(0, height - 36, width, 4)
 
-  // Translucent icy band base with deep ocean central label panel
-  ctx.fillStyle = 'rgba(233, 250, 247, 0.24)'
-  ctx.fillRect(0, 0, width, height)
+    // Subtle decorative horizontal wave across the label
+    ctx.beginPath()
+    ctx.moveTo(0, height * 0.62)
+    for (let x = 0; x <= width; x += 24) {
+      const waveY = height * 0.62 + Math.sin((x / width) * Math.PI * 4) * 14
+      ctx.lineTo(x, waveY)
+    }
+    ctx.strokeStyle = 'rgba(128, 229, 214, 0.25)'
+    ctx.lineWidth = 3
+    ctx.stroke()
 
-  // Center front panel (aligned to front facing camera at UV 0.5)
-  const panelGrad = ctx.createLinearGradient(0, 0, width, height)
-  panelGrad.addColorStop(0, 'rgba(6, 59, 70, 0.90)')
-  panelGrad.addColorStop(0.5, 'rgba(6, 59, 70, 0.96)')
-  panelGrad.addColorStop(1, 'rgba(8, 77, 91, 0.90)')
-  ctx.fillStyle = panelGrad
-  ctx.fillRect(0, 28, width, height - 56)
+    const centerX = width / 2
 
-  // Top & bottom Aqua Teal hairline trim
-  ctx.fillStyle = '#00AFA5'
-  ctx.fillRect(0, 28, width, 8)
-  ctx.fillStyle = '#80E5D6'
-  ctx.fillRect(0, height - 36, width, 4)
+    if (logoImage && brandName === 'AquaFlow') {
+      // Crisp frosted white front medallion so the navy + teal + green leaf logo pops on dark label
+      const cardW = 356
+      const cardH = 230
+      const cardX = centerX - cardW / 2
+      const cardY = 50
+      const radius = 26
 
-  // Subtle decorative horizontal wave across the label
-  ctx.beginPath()
-  ctx.moveTo(0, height * 0.62)
-  for (let x = 0; x <= width; x += 24) {
-    const waveY = height * 0.62 + Math.sin((x / width) * Math.PI * 4) * 14
-    ctx.lineTo(x, waveY)
+      ctx.save()
+      ctx.beginPath()
+      ctx.roundRect(cardX, cardY, cardW, cardH, radius)
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.97)'
+      ctx.fill()
+      ctx.lineWidth = 2.5
+      ctx.strokeStyle = 'rgba(128, 229, 214, 0.85)'
+      ctx.stroke()
+      ctx.restore()
+
+      // Draw uploaded AquaFlow logo artwork strictly preserving natural aspect ratio
+      const maxLogoW = 294
+      const maxLogoH = 166
+      const natW = logoImage.naturalWidth || 560
+      const natH = logoImage.naturalHeight || 355
+      const scale = Math.min(maxLogoW / natW, maxLogoH / natH)
+      const drawW = natW * scale
+      const drawH = natH * scale
+      const drawX = centerX - drawW / 2
+      const drawY = cardY + 18 + (maxLogoH - drawH) / 2
+      ctx.drawImage(logoImage, drawX, drawY, drawW, drawH)
+
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillStyle = '#063B46'
+      ctx.font = '700 15px "Plus Jakarta Sans", sans-serif'
+      ctx.fillText('PACKAGED DRINKING WATER', centerX, cardY + cardH - 24)
+
+      ctx.fillStyle = 'rgba(128, 229, 214, 0.95)'
+      ctx.font = '600 15px "JetBrains Mono", monospace'
+      ctx.fillText('REFRESHING  ·  SEALED  ·  BULK READY', centerX, 314)
+    } else {
+      // Fallback vector emblem + dynamic typography (used on frame 0 or custom brandName)
+      ctx.save()
+      ctx.translate(centerX, 92)
+      ctx.beginPath()
+      ctx.moveTo(0, -24)
+      ctx.bezierCurveTo(15, -4, 18, 12, 0, 20)
+      ctx.bezierCurveTo(-18, 12, -15, -4, 0, -24)
+      const dropGrad = ctx.createLinearGradient(0, -24, 0, 20)
+      dropGrad.addColorStop(0, '#80E5D6')
+      dropGrad.addColorStop(1, '#00AFA5')
+      ctx.fillStyle = dropGrad
+      ctx.fill()
+      ctx.restore()
+
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillStyle = '#FFFFFF'
+      ctx.font = '700 62px Outfit, "Plus Jakarta Sans", sans-serif'
+      ctx.fillText(brandName, centerX, 174)
+
+      ctx.fillStyle = '#80E5D6'
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'
+      ctx.fillText('PACKAGED DRINKING WATER', centerX, 232)
+
+      ctx.fillStyle = 'rgba(216, 240, 255, 0.86)'
+      ctx.font = '500 16px "JetBrains Mono", monospace'
+      ctx.fillText('REFRESHING  ·  SEALED  ·  BULK READY', centerX, 276)
+    }
+
+    // Side specification strip (wraps around back seam cleanly)
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = 'rgba(233, 250, 247, 0.72)'
+    ctx.font = '500 14px "Plus Jakarta Sans", sans-serif'
+    ctx.fillText('BOTTLED FOR RETAIL, HOSPITALITY & BULK SUPPLY', 155, 194)
+    ctx.fillText('SEALED FOR COMMERCIAL DISTRIBUTION', width - 155, 194)
   }
-  ctx.strokeStyle = 'rgba(128, 229, 214, 0.25)'
-  ctx.lineWidth = 3
-  ctx.stroke()
 
-  // Front brand mark & typography (centered at x = width / 2)
-  const centerX = width / 2
+  /**
+   * Generates an offscreen high-DPI frosted wraparound bottle label texture
+   * incorporating the official AquaFlow logo artwork cleanly.
+   * Returns null safely in non-DOM SSR environments.
+   * @param {string} brandName
+   * @returns {THREE.CanvasTexture | null}
+   */
+  export function createBottleLabelTexture(brandName = 'AquaFlow') {
+    if (typeof document === 'undefined') return null
 
-  // Minimalist droplet icon above brand wordmark
-  ctx.save()
-  ctx.translate(centerX, 92)
-  ctx.beginPath()
-  ctx.moveTo(0, -24)
-  ctx.bezierCurveTo(15, -4, 18, 12, 0, 20)
-  ctx.bezierCurveTo(-18, 12, -15, -4, 0, -24)
-  const dropGrad = ctx.createLinearGradient(0, -24, 0, 20)
-  dropGrad.addColorStop(0, '#80E5D6')
-  dropGrad.addColorStop(1, '#00AFA5')
-  ctx.fillStyle = dropGrad
-  ctx.fill()
-  ctx.restore()
+    const width = 1024
+    const height = 384
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
 
-  // Brand name
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillStyle = '#FFFFFF'
-  ctx.font = '700 62px Outfit, "Plus Jakarta Sans", sans-serif'
-  ctx.fillText(brandName, centerX, 174)
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return null
 
-  // Subtitle & clean format tag (no unverified technical specs)
-  ctx.fillStyle = '#80E5D6'
-  ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'
-  ctx.fillText('PACKAGED DRINKING WATER', centerX, 232)
+    drawLabelBackdrop(ctx, width, height, brandName, null)
 
-  ctx.fillStyle = 'rgba(216, 240, 255, 0.86)'
-  ctx.font = '500 16px "JetBrains Mono", monospace'
-  ctx.fillText('REFRESHING  ·  SEALED  ·  BULK READY', centerX, 276)
+    const texture = new THREE.CanvasTexture(canvas)
+    texture.colorSpace = THREE.SRGBColorSpace
+    texture.anisotropy = 8
+    texture.wrapS = THREE.RepeatWrapping
+    texture.userData.disposed = false
+    texture.needsUpdate = true
 
-  // Side specification strip (wraps around the back seam cleanly)
-  ctx.fillStyle = 'rgba(233, 250, 247, 0.72)'
-  ctx.font = '500 14px "Plus Jakarta Sans", sans-serif'
-  ctx.fillText('BOTTLED FOR RETAIL, HOSPITALITY & BULK SUPPLY', 160, 194)
-  ctx.fillText('SEALED FOR COMMERCIAL DISTRIBUTION', width - 160, 194)
+    if (brandName === 'AquaFlow' && typeof window !== 'undefined' && window.Image) {
+      const logoImg = new window.Image()
+      logoImg.decoding = 'async'
+      logoImg.onload = () => {
+        if (texture.userData.disposed) return
+        drawLabelBackdrop(ctx, width, height, brandName, logoImg)
+        texture.needsUpdate = true
+      }
+      logoImg.src = brandLogoImg
+    }
 
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.colorSpace = THREE.SRGBColorSpace
-  texture.anisotropy = 8
-  texture.wrapS = THREE.RepeatWrapping
-  texture.needsUpdate = true
-  return texture
-}
+    return texture
+  }
 
-/**
- * Creates a soft radial contact shadow texture for grounded studio lighting.
- * @returns {THREE.CanvasTexture | null}
- */
-export function createSoftShadowTexture() {
-  if (typeof document === 'undefined') return null
+  /**
+   * Creates a soft radial contact shadow texture for grounded studio lighting.
+   * @returns {THREE.CanvasTexture | null}
+   */
+  export function createSoftShadowTexture() {
+    if (typeof document === 'undefined') return null
 
-  const size = 128
-  const canvas = document.createElement('canvas')
-  canvas.width = size
-  canvas.height = size
+    const size = 128
+    const canvas = document.createElement('canvas')
+    canvas.width = size
+    canvas.height = size
 
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return null
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return null
 
-  const grad = ctx.createRadialGradient(
-    size / 2,
-    size / 2,
-    size * 0.08,
-    size / 2,
-    size / 2,
-    size * 0.48,
-  )
-  grad.addColorStop(0, 'rgba(6, 59, 70, 0.32)')
-  grad.addColorStop(0.55, 'rgba(6, 59, 70, 0.12)')
-  grad.addColorStop(1, 'rgba(6, 59, 70, 0)')
+    const grad = ctx.createRadialGradient(
+      size / 2,
+      size / 2,
+      size * 0.08,
+      size / 2,
+      size / 2,
+      size * 0.48,
+    )
+    grad.addColorStop(0, 'rgba(6, 59, 70, 0.32)')
+    grad.addColorStop(0.55, 'rgba(6, 59, 70, 0.12)')
+    grad.addColorStop(1, 'rgba(6, 59, 70, 0)')
 
-  ctx.fillStyle = grad
-  ctx.fillRect(0, 0, size, size)
+    ctx.fillStyle = grad
+    ctx.fillRect(0, 0, size, size)
 
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.needsUpdate = true
-  return texture
-}
+    const texture = new THREE.CanvasTexture(canvas)
+    texture.needsUpdate = true
+    return texture
+  }

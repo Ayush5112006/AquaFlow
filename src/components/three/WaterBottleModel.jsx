@@ -108,7 +108,10 @@ export function WaterBottleModel({
       assets.labelGeo.dispose()
       assets.dropletGeo.dispose()
       assets.capRibGeo.dispose()
-      if (assets.labelTexture) assets.labelTexture.dispose()
+      if (assets.labelTexture) {
+        assets.labelTexture.userData.disposed = true
+        assets.labelTexture.dispose()
+      }
       if (assets.shadowTexture) assets.shadowTexture.dispose()
     }
   }, [assets])

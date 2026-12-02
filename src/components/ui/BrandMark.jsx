@@ -1,11 +1,13 @@
 import { useId } from 'react'
 import { Link } from 'react-router-dom'
+import brandLogoImg from '../../assets/images/brand-logo.png'
 import { BRAND } from '../../data/brand'
 import { cn } from '../../utils/cn'
 
 /**
- * Water droplet emblem and configurable brand wordmark.
- * Defaults to `BRAND.name` in `src/data/brand.js`, or accepts a custom `name` prop.
+ * Brand logo & configurable wordmark.
+ * Renders the primary AquaFlow logo artwork by default while gracefully switching
+ * to a dynamic emblem + wordmark whenever `name` is customized in config.
  */
 export function BrandMark({
   name = BRAND.name,
@@ -19,9 +21,51 @@ export function BrandMark({
 }) {
   const isLight = tone === 'light'
   const rawId = useId().replace(/:/g, '')
-  const dropGradId = `aquaflow-drop-${rawId}`
+  const dropGradId = `brand-drop-${rawId}`
+  const useOfficialLogo = String(name || '').trim() === 'AquaFlow'
 
-  const content = (
+  const content = useOfficialLogo ? (
+    <span className={cn('inline-flex flex-col items-start select-none group', className)}>
+      {isLight ? (
+        <span className="inline-flex items-center rounded-2xl bg-pure-white/95 px-3.5 py-2 shadow-water-sm ring-1 ring-fresh-mint/35 transition-transform duration-300 group-hover:scale-[1.02]">
+          <img
+            src={brandLogoImg}
+            alt={name}
+            width={560}
+            height={355}
+            decoding="async"
+            className={cn(
+              'w-auto object-contain transition-all duration-300',
+              compact ? 'h-9 sm:h-10' : 'h-11 sm:h-12',
+            )}
+          />
+        </span>
+      ) : (
+        <img
+          src={brandLogoImg}
+          alt={name}
+          width={560}
+          height={355}
+          decoding="async"
+          className={cn(
+            'w-auto object-contain transition-all duration-300 group-hover:scale-[1.02]',
+            compact ? 'h-10 sm:h-11' : 'h-12 sm:h-14',
+          )}
+        />
+      )}
+
+      {showSubtitle && subtitle && (
+        <span
+          className={cn(
+            'mt-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition-opacity duration-300',
+            isLight ? 'text-fresh-mint/90' : 'text-[#007A74]',
+          )}
+        >
+          {subtitle}
+        </span>
+      )}
+    </span>
+  ) : (
     <span className={cn('inline-flex items-center gap-2.5 select-none group', className)}>
       <span
         className={cn(
@@ -38,12 +82,10 @@ export function BrandMark({
           fill="none"
           aria-hidden="true"
         >
-          {/* Outer pure water droplet */}
           <path
             d="M18 4.2C18 4.2 28 15.2 28 22.3C28 27.7224 23.5228 32 18 32C12.4772 32 8 27.7224 8 22.3C8 15.2 18 4.2 18 4.2Z"
             fill={`url(#${dropGradId})`}
           />
-          {/* Subtle internal ripple wave */}
           <path
             d="M11.6 22.5C13.6 20.9 15.8 20.9 18 22.4C20.2 23.9 22.4 23.9 24.4 22.4"
             stroke="#E9FAF7"
@@ -51,7 +93,6 @@ export function BrandMark({
             strokeWidth="1.6"
             strokeLinecap="round"
           />
-          {/* Specular droplet highlight */}
           <path
             d="M14.3 18.2C13.6 19.8 13.5 21.6 14 23.3"
             stroke="#FFFFFF"
@@ -89,7 +130,7 @@ export function BrandMark({
           <span
             className={cn(
               'mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition-opacity duration-300',
-              isLight ? 'text-fresh-mint/85' : 'text-aqua-teal',
+              isLight ? 'text-fresh-mint/85' : 'text-[#007A74]',
             )}
           >
             {subtitle}

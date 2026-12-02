@@ -1,19 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#063B46" />
+  <rect width="64" height="64" rx="16" fill="#FFFFFF" />
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#D8F0FF" stroke-width="2" />
+  <!-- Glossy water droplet -->
   <path
-    d="M32 10C32 10 48 27.6 48 39.2C48 48.0366 40.8366 55 32 55C23.1634 55 16 48.0366 16 39.2C16 27.6 32 10 32 10Z"
-    fill="url(#dropGrad)"
+    d="M27 8C27 8 15 24.5 15 35.5C15 41.2 17.5 45.2 21 47.4C19.5 40.5 23.8 34.5 34.8 34.2C36.6 25.4 27 8 27 8Z"
+    fill="url(#dropBlue)"
   />
   <path
-    d="M25.5 39.5C25.5 43.2 28.4 46.2 32 46.5"
-    stroke="#E9FAF7"
-    stroke-width="2.5"
+    d="M23.5 22C20.2 26.8 18.8 31.8 19.6 36.6"
+    stroke="#FFFFFF"
+    stroke-opacity="0.9"
+    stroke-width="2.4"
     stroke-linecap="round"
   />
+  <!-- Fresh leaf -->
+  <path
+    d="M36.5 34.8C36.5 24 44.5 17 53.5 15.5C52 26.5 46 34.2 36.5 34.8Z"
+    fill="url(#leafGreen)"
+  />
+  <path
+    d="M37.5 33.5C41.5 27.2 46 22.5 51 19"
+    stroke="#E9FAF7"
+    stroke-opacity="0.82"
+    stroke-width="1.6"
+    stroke-linecap="round"
+  />
+  <!-- Flowing wave ribbon -->
+  <path
+    d="M17.5 49.5C22.5 38.5 32.5 36.5 45.5 39C35.5 43.2 25.5 46.8 17.5 49.5Z"
+    fill="url(#waveTeal)"
+  />
   <defs>
-    <linearGradient id="dropGrad" x1="32" y1="10" x2="32" y2="55" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#80E5D6" />
-      <stop offset="1" stop-color="#00AFA5" />
+    <linearGradient id="dropBlue" x1="16" y1="8" x2="34" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1EC8FF" />
+      <stop offset="1" stop-color="#005BAA" />
+    </linearGradient>
+    <linearGradient id="leafGreen" x1="36" y1="15" x2="53" y2="35" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6DD420" />
+      <stop offset="1" stop-color="#147A2F" />
+    </linearGradient>
+    <linearGradient id="waveTeal" x1="17" y1="40" x2="46" y2="45" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#05385A" />
+      <stop offset="1" stop-color="#00B4D8" />
     </linearGradient>
   </defs>
 </svg>

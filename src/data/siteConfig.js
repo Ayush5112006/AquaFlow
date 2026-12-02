@@ -10,10 +10,10 @@ export const SITE_CONFIG = {
     'Quality packaged drinking water supplier supporting retail counters, wholesale distributors, commercial workspaces, and bulk supply requirements.',
   contact: {
     // Enter country code + digits only for WhatsApp (e.g. '919876543210')
-    whatsappNumber: '0000000000',
+    whatsappNumber: '919712470133',
     // Enter dialable phone number (rendered with tel: link)
-    phoneNumber: '+00 00000 00000',
-    phoneNote: 'Placeholder phone — update in src/data/siteConfig.js',
+    phoneNumber: '+91 97124 70133',
+    phoneNote: 'Direct phone & WhatsApp enquiry number',
     // Enter business email address (rendered with mailto: link)
     email: 'enquiry@example.com',
     emailNote: 'Placeholder email — update in src/data/siteConfig.js',

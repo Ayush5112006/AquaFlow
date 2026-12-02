@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { PageLayout, ScrollToTop } from './components/layout'
+import { PageLayout, ScrollToTop, SplashScreen } from './components/layout'
 import { SeoHead } from './components/seo/SeoHead'
 import {
   EnquiryPage,
@@ -13,6 +13,7 @@ import {
 export function App() {
   return (
     <BrowserRouter>
+      <SplashScreen />
       <SeoHead />
       <ScrollToTop />
       <PageLayout>
