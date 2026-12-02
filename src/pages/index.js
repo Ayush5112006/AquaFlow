@@ -1,0 +1,6 @@
+export { EnquiryPage } from './EnquiryPage'
+export { HomePage } from './HomePage'
+export { NotFoundPage } from './NotFoundPage'
+export { PackagingPage } from './PackagingPage'
+export { ProductsPage } from './ProductsPage'
+export { SupplyPage } from './SupplyPage'

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Configured from src/data/siteConfig.js (replace example.com before publishing)
+Sitemap: https://example.com/sitemap.xml

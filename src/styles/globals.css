@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "./typography.css";
+@import "./waterAnimations.css";
+
+@theme {
+  /* Brand Design Identity Colors */
+  --color-ocean-deep: #063B46;
+  --color-aqua-teal: #00AFA5;
+  --color-fresh-mint: #80E5D6;
+  --color-ice-white: #E9FAF7;
+  --color-pure-white: #FFFFFF;
+  --color-water-blue: #D8F0FF;
+
+  /* Typography Families */
+  --font-display: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Subtle Water & Glass Shadows */
+  --shadow-water-sm: 0 4px 14px -2px rgba(6, 59, 70, 0.06), 0 2px 6px -2px rgba(0, 175, 165, 0.05);
+  --shadow-water-md: 0 12px 32px -6px rgba(6, 59, 70, 0.09), 0 4px 12px -4px rgba(0, 175, 165, 0.08);
+  --shadow-water-lg: 0 24px 56px -12px rgba(6, 59, 70, 0.14), 0 10px 24px -8px rgba(0, 175, 165, 0.12);
+  --shadow-aqua-glow: 0 14px 34px -6px rgba(0, 175, 165, 0.34);
+
+  /* Custom Radii */
+  --radius-card: 1.5rem;
+  --radius-pill: 9999px;
+}
+
+:root {
+  --ocean-deep: #063B46;
+  --aqua-teal: #00AFA5;
+  --fresh-mint: #80E5D6;
+  --ice-white: #E9FAF7;
+  --pure-white: #FFFFFF;
+  --water-blue: #D8F0FF;
+
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--pure-white);
+    color: var(--ocean-deep);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--pure-white);
+    color: var(--ocean-deep);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(128, 229, 214, 0.45);
+    color: #063B46;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00AFA5;
+    outline-offset: 3px;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #E9FAF7;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(6, 59, 70, 0.28);
+    border-radius: 9999px;
+    border: 2px solid #E9FAF7;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00AFA5;
+  }
+}
+
+/* Selective water-inspired surfaces & atmospheric utilities */
+.bg-water-hero {
+  background:
+    radial-gradient(60% 55% at 82% 18%, rgba(128, 229, 214, 0.34) 0%, rgba(128, 229, 214, 0) 70%),
+    radial-gradient(50% 45% at 12% 85%, rgba(216, 240, 255, 0.72) 0%, rgba(216, 240, 255, 0) 72%),
+    linear-gradient(180deg, #FFFFFF 0%, #E9FAF7 58%, #FFFFFF 100%);
+}
+
+.bg-ocean-gradient {
+  background:
+    radial-gradient(65% 55% at 88% 38%, rgba(0, 175, 165, 0.24) 0%, rgba(0, 175, 165, 0) 70%),
+    radial-gradient(50% 50% at 8% 92%, rgba(128, 229, 214, 0.14) 0%, rgba(128, 229, 214, 0) 68%),
+    linear-gradient(180deg, #063B46 0%, #05313A 55%, #042830 100%);
+}
+
+.bg-aqua-mist {
+  background:
+    radial-gradient(55% 60% at 50% 0%, rgba(216, 240, 255, 0.55) 0%, rgba(233, 250, 247, 0.2) 65%, transparent 100%),
+    #E9FAF7;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.glass-aqua-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(233, 250, 247, 0.74) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(6, 59, 70, 0.08);
+  box-shadow: var(--shadow-water-md);
+}
+
+.glass-ocean-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(128, 229, 214, 0.06) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(233, 250, 247, 0.16);
+}
+
+/* Subtle architectural grid texture for technical water spec zones */
+.bg-water-grid {
+  background-image:
+    linear-gradient(to right, rgba(6, 59, 70, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 59, 70, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
